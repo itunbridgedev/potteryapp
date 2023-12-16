@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: ceramic-dev
+    environment:
+      POSTGRES_PASSWORD: supersecret # Use a strong password
+      POSTGRES_USER: ceramic       # Your custom user, if needed
+      POSTGRES_DB: ceramicsupply      # Your custom database name, if needed
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist database data
+      - ./init-db:/docker-entrypoint-initdb.d  # Mounts the init-db directory to the container
+    ports:
+      - "5432:5432" # Default port for PostgreSQL
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ceramic_pg_admin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: itunbridgedev@gmail.com  # The default email to log in to pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: supersecret             # The default password to log in to pgAdmin
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "8080:80" # pgAdmin will be available on http://localhost:8080
+    volumes:
+      - ./config/pgAdmin/servers.json:/pgadmin4/servers.json
+      - ./config/pgAdmin/passfile:/pgpassfile
+    depends_on:
+      - postgres
+    restart: unless-stopped
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
