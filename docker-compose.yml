@@ -32,6 +32,8 @@ services:
     restart: unless-stopped
   api:
     build: .
+    environment:
+      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/ceramicsupply
     ports:
       - "3000:3000"
     depends_on:
