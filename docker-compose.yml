@@ -35,7 +35,8 @@ services:
     environment:
       - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/ceramicsupply
     ports:
-      - "3000:3000"
+      - "3000:3000"  # Web server port
+      # - "9229:9229" # Used for debug mode
     depends_on:
       - postgres
 
