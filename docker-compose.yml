@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   postgres:
     image: postgres:latest
@@ -33,11 +31,16 @@ services:
   api:
     build: .
     environment:
-      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/ceramicsupply
+      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/ceramicsupply?sslmode=disable
       - REMOVED=AKIAVKCKZLLXQWOBZECK
       - AWS_REGION=us-west-2
       - AWS_S3_BUCKET=kiln-images
       - REMOVED=MCnQ12TZm072lDlOWgtW+S5ovuLaAn8PWWBTw+Vf
+      - NODE_ENV=development
+    volumes:
+      - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
+      - ./potterynight-public:/potterynight-public
+      - ./api.js:/usr/src/api/api.js
     ports:
       - "3000:3000" # Web server port
       - "9229:9229" # Used for debug mode
@@ -46,8 +49,12 @@ services:
   frontend:
     build:
       context: ./studio-frontend
+      dockerfile: Dockerfile
     ports:
-      - "8080:80"
+      - "4200:4200" # Expose the Angular development server
+    volumes:
+      - ./studio-frontend:/app
+      - /app/node_modules # Mount node_modules to avoid conflicts
 
 volumes:
   postgres_data:
