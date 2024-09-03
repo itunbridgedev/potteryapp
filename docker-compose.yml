@@ -36,6 +36,7 @@ services:
       - AWS_REGION=us-west-2
       - AWS_S3_BUCKET=kiln-images
       - REMOVED=MCnQ12TZm072lDlOWgtW+S5ovuLaAn8PWWBTw+Vf
+      - REMOVED=aodi1JglrRNG33BfzDqLaLpQXa3mBb8X
       - NODE_ENV=development
     volumes:
       - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
