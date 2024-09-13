@@ -38,6 +38,8 @@ services:
       - REMOVED=MCnQ12TZm072lDlOWgtW+S5ovuLaAn8PWWBTw+Vf
       - REMOVED=aodi1JglrRNG33BfzDqLaLpQXa3mBb8X
       - NODE_ENV=development
+      - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
+      - REMOVED=6836f69edefbdbd4434d5dd071dce546
     volumes:
       - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
       - ./potterynight-public:/potterynight-public
