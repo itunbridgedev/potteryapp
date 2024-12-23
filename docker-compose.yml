@@ -9,6 +9,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data # Persist database data
       - ./init-db:/docker-entrypoint-initdb.d # Mounts the init-db directory to the container
+      - /home/iandawg/Downloads:/data
     ports:
       - "5433:5432" # Default port for PostgreSQL
     restart: unless-stopped
@@ -29,9 +30,10 @@ services:
       - postgres
     restart: unless-stopped
   api:
-    build: .
+    build:
+      context: .
     environment:
-      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/ceramicsupply?sslmode=disable
+      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/potterynight?sslmode=disable
       - REMOVED=AKIAVKCKZLLXQWOBZECK
       - AWS_REGION=us-west-2
       - AWS_S3_BUCKET=kiln-images
@@ -44,9 +46,12 @@ services:
       - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
       - ./potterynight-public:/potterynight-public
       - ./api.js:/usr/src/api/api.js
+      - ./:/usr/src/api
+      - /usr/src/api/node_modules
     ports:
       - "3000:3000" # Web server port
       - "9229:9229" # Used for debug mode
+    command: npx nodemon --inspect=0.0.0.0:9229 api.js
     depends_on:
       - postgres
   frontend:
@@ -54,10 +59,27 @@ services:
       context: ./studio-frontend
       dockerfile: Dockerfile
     ports:
-      - "4200:4200" # Expose the Angular development server
+      - "4200:4200" # Angular dev server
+      - "9228:9228" # Debugging port
     volumes:
       - ./studio-frontend:/app
       - /app/node_modules # Mount node_modules to avoid conflicts
+    command:
+      [
+        "node",
+        "--inspect=0.0.0.0:9228",
+        "./node_modules/@angular/cli/bin/ng",
+        "serve",
+        "--host",
+        "0.0.0.0",
+        "--poll=2000",
+        "--proxy-config",
+        "proxy.conf.json",
+        "--configuration",
+        "development",
+      ]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
 
 volumes:
   postgres_data:
