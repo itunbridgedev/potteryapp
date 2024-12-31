@@ -46,6 +46,7 @@ services:
       - REMOVED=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
       - REMOVED=i_am_the_voice_inside_your_head
       - FRONTEND_URL=http://localhost:4200
+      - REMOVED=sk_test_51
     volumes:
       - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
       - ./potterynight-public:/potterynight-public
