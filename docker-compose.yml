@@ -42,8 +42,8 @@ services:
       - NODE_ENV=development
       - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
       - REMOVED=6836f69edefbdbd4434d5dd071dce546
-      - REMOVED=762000972054-tmllkaaohp4cjm996uu79n0c0lc6f791.apps.googleusercontent.com
-      - REMOVED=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
+      - REMOVED=762000972054-tf0gcaj3l26on4tem7e5t6vsm23tf1e1.apps.googleusercontent.com
+      - REMOVED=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
       - REMOVED=i_am_the_voice_inside_your_head
       - FRONTEND_URL=http://localhost:4200
       - REMOVED=sk_test_51QcDIOA9YvDWOW8be04TWS3r2651Ly9TVLsqVmsM2e0iDfzmCBG7f7qhjevExQwBnRo60p0yXAgPLHGCIpipOkry00vE7kYwoM
