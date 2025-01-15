@@ -45,8 +45,12 @@ services:
       - REMOVED=6836f69edefbdbd4434d5dd071dce546
       - REMOVED=762000972054-tf0gcaj3l26on4tem7e5t6vsm23tf1e1.apps.googleusercontent.com
       - REMOVED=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
+      - REMOVED=65SV5ACXQJ
+      - REMOVED=com.potterynightslc.membertools
+      - REMOVED=Q5KYDY8Z5L
+      - REMOVED="-----BEGIN PRIVATE KEY-----MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgt2RfgJbZaYIR/tXSaPR2nmERk5V82ntk5w6UH6c54VigCgYIKoZIzj0DAQehRANCAAT2v5jV7BVvPbQsHUfwzaaleJgoicbdiIswt2hbsWHwEbkcKvqL+SGpUj6isFkWaZxFdmGE0L1iGcbxAWV5n2dN-----END PRIVATE KEY-----"
       - REMOVED=i_am_the_voice_inside_your_head
-      - FRONTEND_URL=http://localhost:4200
+      - FRONTEND_URL=https://e355-65-130-213-166.ngrok-free.app
       - REMOVED=sk_test_51QcDIOA9YvDWOW8be04TWS3r2651Ly9TVLsqVmsM2e0iDfzmCBG7f7qhjevExQwBnRo60p0yXAgPLHGCIpipOkry00vE7kYwoM
       - STRIPE_WEBHOOK_SECRET=whsec_348da0bc1f5da4735cc01a12c79babaf36e4d3e5bd44131828bbbcd1cfadf5d4
       - EMAIL_HOST=smtp.gmail.com
