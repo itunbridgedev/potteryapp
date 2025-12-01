@@ -19,7 +19,7 @@ services:
     container_name: ceramic_pg_admin
     environment:
       PGADMIN_DEFAULT_EMAIL: itunbridgedev@gmail.com # The default email to log in to pgAdmin
-      PGADMIN_DEFAULT_PASSWORD: supersecret # The default password to log in to pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: ss # The default password to log in to pgAdmin
       PGADMIN_LISTEN_PORT: 80
     ports:
       - "8088:80" # pgAdmin will be available on http://localhost:8088
@@ -34,7 +34,6 @@ services:
       context: .
     environment:
       - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/potterynight?sslmode=disable
-      #- DATABASE_URL=postgres://u37pfne25cb1p0:pecf6fa91cc452a6f1d71fa7073d7b24d1055e253548072c6816d8d8fa6791284@cfljfb1quhols5.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com:5432/d5qnr5sos4oua5
       - REMOVED=AKIAVKCKZLLXQWOBZECK
       - AWS_REGION=us-west-2
       - AWS_S3_BUCKET=kiln-images
@@ -42,23 +41,23 @@ services:
       - REMOVED=aodi1JglrRNG33BfzDqLaLpQXa3mBb8X
       - NODE_ENV=development
       - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
-      - REMOVED=6836f69edefbdbd4434d5dd071dce546
-      - REMOVED=762000972054-tf0gcaj3l26on4tem7e5t6vsm23tf1e1.apps.googleusercontent.com
-      - REMOVED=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
-      - REMOVED=65SV5ACXQJ
-      - REMOVED=com.potterynightslc.membertools
-      - REMOVED=Q5KYDY8Z5L
-      - REMOVED="-----BEGIN PRIVATE KEY-----MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgt2RfgJbZaYIR/tXSaPR2nmERk5V82ntk5w6UH6c54VigCgYIKoZIzj0DAQehRANCAAT2v5jV7BVvPbQsHUfwzaaleJgoicbdiIswt2hbsWHwEbkcKvqL+SGpUj6isFkWaZxFdmGE0L1iGcbxAWV5n2dN-----END PRIVATE KEY-----"
-      - REMOVED=i_am_the_voice_inside_your_head
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
+      - REMOVED=""
       - FRONTEND_URL=https://edabeb644832.ngrok.app
-      - REMOVED=sk_test_51QcDIOA9YvDWOW8be04TWS3r2651Ly9TVLsqVmsM2e0iDfzmCBG7f7qhjevExQwBnRo60p0yXAgPLHGCIpipOkry00vE7kYwoM
-      - STRIPE_WEBHOOK_SECRET=whsec_348da0bc1f5da4735cc01a12c79babaf36e4d3e5bd44131828bbbcd1cfadf5d4
+      - REMOVED=""
+      - STRIPE_WEBHOOK_SECRET=""
       - EMAIL_HOST=smtp.gmail.com
       - EMAIL_PORT=587
       - EMAIL_SECURE=false
       - EMAIL_USER=studio@potterynightslc.com
-      - REMOVED=hdgz itvi rcdx lpcv
-      - REMOVED=i_am_the_voice_inside_your_head_i_am_the_lover_in_your_bed_i_am_the_sex_that_you_provide_i_am_the_hate_you_try_to_hide
+      - REMOVED=""
+      - REMOVED=""
     volumes:
       - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
       - ./potterynight-public:/potterynight-public
