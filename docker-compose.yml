@@ -34,11 +34,11 @@ services:
       context: .
     environment:
       - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/potterynight?sslmode=disable
-      - REMOVED=AKIAVKCKZLLXQWOBZECK
+      - REMOVED=""
       - AWS_REGION=us-west-2
       - AWS_S3_BUCKET=kiln-images
-      - REMOVED=MCnQ12TZm072lDlOWgtW+S5ovuLaAn8PWWBTw+Vf
-      - REMOVED=aodi1JglrRNG33BfzDqLaLpQXa3mBb8X
+      - REMOVED=""
+      - REMOVED=""
       - NODE_ENV=development
       - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
       - REMOVED=""
