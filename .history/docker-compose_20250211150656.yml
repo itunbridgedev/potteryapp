@@ -1,0 +1,102 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: ceramic-dev
+    environment:
+      POSTGRES_PASSWORD: supersecret # Use a strong password
+      POSTGRES_USER: ceramic # Your custom user, if needed
+      POSTGRES_DB: ceramicsupply # Your custom database name, if needed
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist database data
+      - ./init-db:/docker-entrypoint-initdb.d # Mounts the init-db directory to the container
+      - /home/iandawg/Downloads:/data
+    ports:
+      - "5433:5432" # Default port for PostgreSQL
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ceramic_pg_admin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: itunbridgedev@gmail.com # The default email to log in to pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: supersecret # The default password to log in to pgAdmin
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "8088:80" # pgAdmin will be available on http://localhost:8088
+    volumes:
+      - ./config/pgAdmin/servers.json:/pgadmin4/servers.json
+      - ./config/pgAdmin/passfile:/pgpassfile
+    depends_on:
+      - postgres
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+    environment:
+      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/potterynight?sslmode=disable
+      #- DATABASE_URL=postgres://u37pfne25cb1p0:pecf6fa91cc452a6f1d71fa7073d7b24d1055e253548072c6816d8d8fa6791284@cfljfb1quhols5.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com:5432/d5qnr5sos4oua5
+      - AWS_ACCESS_KEY_ID=AKIAVKCKZLLXQWOBZECK
+      - AWS_REGION=us-west-2
+      - AWS_S3_BUCKET=kiln-images
+      - AWS_SECRET_ACCESS_KEY=MCnQ12TZm072lDlOWgtW+S5ovuLaAn8PWWBTw+Vf
+      - ADMIN_AUTH_SECRET=aodi1JglrRNG33BfzDqLaLpQXa3mBb8X
+      - NODE_ENV=development
+      - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
+      - SIMPLETEXTING_APIKEY=6836f69edefbdbd4434d5dd071dce546
+      - GOOGLE_CLIENT_ID=762000972054-tf0gcaj3l26on4tem7e5t6vsm23tf1e1.apps.googleusercontent.com
+      - GOOGLE_CLIENT_SECRET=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
+      - APPLE_TEAM_ID=65SV5ACXQJ
+      - APPLE_CLIENT_ID=com.potterynightslc.membertools
+      - APPLE_KEY_ID=Q5KYDY8Z5L
+      - APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgt2RfgJbZaYIR/tXSaPR2nmERk5V82ntk5w6UH6c54VigCgYIKoZIzj0DAQehRANCAAT2v5jV7BVvPbQsHUfwzaaleJgoicbdiIswt2hbsWHwEbkcKvqL+SGpUj6isFkWaZxFdmGE0L1iGcbxAWV5n2dN-----END PRIVATE KEY-----"
+      - SESSION_SECRET=i_am_the_voice_inside_your_head
+      - FRONTEND_URL=https://edabeb644832.ngrok.app
+      - STRIPE_SECRET_KEY=sk_test_51QcDIOA9YvDWOW8be04TWS3r2651Ly9TVLsqVmsM2e0iDfzmCBG7f7qhjevExQwBnRo60p0yXAgPLHGCIpipOkry00vE7kYwoM
+      - STRIPE_WEBHOOK_SECRET=whsec_348da0bc1f5da4735cc01a12c79babaf36e4d3e5bd44131828bbbcd1cfadf5d4
+      - EMAIL_HOST=smtp.gmail.com
+      - EMAIL_PORT=587
+      - EMAIL_SECURE=false
+      - EMAIL_USER=studio@potterynightslc.com
+      - EMAIL_PASS=hdgz itvi rcdx lpcv
+      - JWT_SECRET=i_am_the_voice_inside_your_head_i_am_the_lover_in_your_bed_i_am_the_sex_that_you_provide_i_am_the_hate_you_try_to_hide
+    volumes:
+      - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
+      - ./potterynight-public:/potterynight-public
+      - ./api.js:/usr/src/api/api.js
+      - ./:/usr/src/api
+      - /usr/src/api/node_modules
+    ports:
+      - "3000:3000" # Web server port
+      - "9229:9229" # Used for debug mode
+    command: npx nodemon --inspect=0.0.0.0:9229 api.js
+    depends_on:
+      - postgres
+  frontend:
+    build:
+      context: ./studio-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200" # Angular dev server
+      - "9228:9228" # Debugging port
+    volumes:
+      - ./studio-frontend:/app
+      - /app/node_modules # Mount node_modules to avoid conflicts
+    command:
+      [
+        "node",
+        "--inspect=0.0.0.0:9228",
+        "./node_modules/@angular/cli/bin/ng",
+        "serve",
+        "--host",
+        "0.0.0.0",
+        "--poll=2000",
+        "--proxy-config",
+        "proxy.conf.json",
+        "--configuration",
+        "development",
+      ]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+
+volumes:
+  postgres_data:

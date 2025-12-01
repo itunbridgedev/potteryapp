@@ -1,0 +1,101 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: ceramic-dev
+    environment:
+      POSTGRES_PASSWORD: supersecret # Use a strong password
+      POSTGRES_USER: ceramic # Your custom user, if needed
+      POSTGRES_DB: ceramicsupply # Your custom database name, if needed
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist database data
+      - ./init-db:/docker-entrypoint-initdb.d # Mounts the init-db directory to the container
+      - /home/iandawg/Downloads:/data
+    ports:
+      - "5433:5432" # Default port for PostgreSQL
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ceramic_pg_admin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: itunbridgedev@gmail.com # The default email to log in to pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: ss # The default password to log in to pgAdmin
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "8088:80" # pgAdmin will be available on http://localhost:8088
+    volumes:
+      - ./config/pgAdmin/servers.json:/pgadmin4/servers.json
+      - ./config/pgAdmin/passfile:/pgpassfile
+    depends_on:
+      - postgres
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+    environment:
+      - DATABASE_URL=postgres://ceramic:supersecret@ceramic-dev:5432/potterynight?sslmode=disable
+      - REMOVED=""
+      - AWS_REGION=us-west-2
+      - AWS_S3_BUCKET=kiln-images
+      - REMOVED=""
+      - ADMIN_AUTH_SECRET=""
+      - NODE_ENV=development
+      - SIMPLETEXTING_URL=https://api-app2.simpletexting.com/v2
+      - SIMPLETEXTING_APIKEY=""
+      - REMOVED=""
+      - REMOVED=""
+      - APPLE_TEAM_ID=""
+      - APPLE_CLIENT_ID=""
+      - APPLE_KEY_ID=""
+      - APPLE_PRIVATE_KEY=""
+      - SESSION_SECRET=""
+      - FRONTEND_URL=https://edabeb644832.ngrok.app
+      - STRIPE_SECRET_KEY=""
+      - STRIPE_WEBHOOK_SECRET=""
+      - EMAIL_HOST=smtp.gmail.com
+      - EMAIL_PORT=587
+      - EMAIL_SECURE=false
+      - EMAIL_USER=studio@potterynightslc.com
+      - EMAIL_PASS=""
+      - JWT_SECRET=""
+    volumes:
+      - ./studio-frontend/dist/studio-frontend:/app/studio-frontend/dist/studio-frontend
+      - ./potterynight-public:/potterynight-public
+      - ./api.js:/usr/src/api/api.js
+      - ./:/usr/src/api
+      - /usr/src/api/node_modules
+    ports:
+      - "3000:3000" # Web server port
+      - "9229:9229" # Used for debug mode
+    command: npx nodemon --inspect=0.0.0.0:9229 api.js
+    depends_on:
+      - postgres
+  frontend:
+    build:
+      context: ./studio-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200" # Angular dev server
+      - "9228:9228" # Debugging port
+    volumes:
+      - ./studio-frontend:/app
+      - /app/node_modules # Mount node_modules to avoid conflicts
+    command:
+      [
+        "node",
+        "--inspect=0.0.0.0:9228",
+        "./node_modules/@angular/cli/bin/ng",
+        "serve",
+        "--host",
+        "0.0.0.0",
+        "--poll=2000",
+        "--proxy-config",
+        "proxy.conf.json",
+        "--configuration",
+        "development",
+      ]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+
+volumes:
+  postgres_data:
